@@ -8,10 +8,16 @@ Ends with a period, as required.
 
 import os
 
-TEXT = (
-    "It's 5 a.m. — I rang, you groaned, the sun isn't even up, and "
-    "somehow I'm the only adult in this relationship."
-)
+SETUP = "It's 5 a.m. — I rang, you groaned, the sun isn't even up, and "
+TWIST = "somehow I'm the only adult in this relationship."
+
+
+def build_entry() -> str:
+    """Assemble the alarm's text; it ends with a period, always."""
+    return SETUP + TWIST
+
+
+TEXT = build_entry()
 
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")

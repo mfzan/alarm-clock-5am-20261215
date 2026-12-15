@@ -24,6 +24,12 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 MAX_CHARS = 140
 
 
+def describe(text: str) -> str:
+    """One-line summary of the alarm's text, for local debugging."""
+    words = text.split()
+    return f"{len(words)} words, {len(text)} chars, rang at five"
+
+
 def validate(text: str) -> str:
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
